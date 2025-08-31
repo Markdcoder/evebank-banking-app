@@ -17,9 +17,18 @@ The Git repository has been successfully initialized and committed with all your
 
 ## Step 2: Upload Your Code
 
-After creating the repository, GitHub will show you setup instructions. Use these commands:
+After creating the repository, GitHub will show you setup instructions. Choose one of these methods:
 
-### Option A: Push from Current Directory
+### Option A: Use Upload Script (Recommended)
+```bash
+# Navigate to your EveBank directory
+cd /workspace/EveBank
+
+# Run the upload script
+bash upload_to_github.sh
+```
+
+### Option B: Manual Commands
 ```bash
 # Navigate to your EveBank directory
 cd /workspace/EveBank
@@ -31,12 +40,26 @@ git remote add origin https://github.com/markdcoder/evebank-banking-app.git
 git push -u origin main
 ```
 
-### Option B: If you need to authenticate
-If GitHub asks for authentication, you may need to use a Personal Access Token:
+### Option C: Authentication Required
+If GitHub asks for authentication, you need a Personal Access Token:
 
-1. Go to GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
-2. Generate a new token with `repo` scope
-3. Use your GitHub username and the token as password when prompted
+1. **Create Token**: Go to GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
+2. **Generate Token**: Click "Generate new token (classic)"
+3. **Set Permissions**: Select `repo` scope (full repository access)
+4. **Copy Token**: Save the generated token securely
+5. **Use Token**: When prompted for password, use the token instead
+
+**Authentication Details:**
+- Username: `markdcoder`
+- Password: `[your-personal-access-token]`
+
+### Option D: Manual File Upload
+If command line doesn't work, use the backup zip file:
+
+1. **Download**: `EveBank-Repository.zip` (already created)
+2. **Extract**: Unzip the file locally
+3. **Upload**: Go to your GitHub repository page
+4. **Drag & Drop**: Upload all files to the repository
 
 ## Step 3: Verify Upload
 
