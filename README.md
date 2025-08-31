@@ -40,6 +40,12 @@ EveBank is a comprehensive digital banking platform that provides users with a p
 - **Radix UI** - Accessible component primitives
 - **Lucide React** - Beautiful icon library
 
+### Desktop Application
+- **Electron** - Cross-platform desktop app framework
+- **Native Integration** - System tray, notifications, and menus
+- **Auto-Updater** - Seamless application updates
+- **Security** - Context isolation and secure IPC communication
+
 ### Backend & Infrastructure
 - **Supabase** - Backend-as-a-Service with PostgreSQL
 - **PostgreSQL** - Robust relational database
@@ -97,6 +103,45 @@ EveBank is a comprehensive digital banking platform that provides users with a p
 
    The application will be available at `http://localhost:5173`
 
+## Desktop Application
+
+### Quick Start (Desktop)
+
+1. **Download Desktop App**
+   - **macOS**: Download `EveBank.dmg` from releases
+   - **Windows**: Download `EveBank Setup.exe` from releases
+
+2. **Install & Run**
+   - **macOS**: Open DMG and drag EveBank to Applications
+   - **Windows**: Run the installer and follow setup wizard
+
+### Build Desktop App (Development)
+
+1. **Prerequisites**
+   ```bash
+   # Install Node.js 18+ and npm
+   npm install -g electron-builder
+   ```
+
+2. **Build Desktop App**
+   ```bash
+   cd desktop
+   npm install
+   npm run build
+   
+   # Package for distribution
+   npm run dist:mac    # macOS .dmg
+   npm run dist:win    # Windows .exe
+   npm run dist:all    # All platforms
+   ```
+
+### Desktop Features
+- **Native Experience**: System tray, notifications, keyboard shortcuts
+- **Offline Support**: View account data without internet connection
+- **Auto-Updates**: Automatic application updates
+- **Multi-Platform**: macOS (Universal), Windows (x64), Linux (AppImage)
+- **Security**: Context isolation and secure communication
+
 ## Project Structure
 
 ```
@@ -114,11 +159,16 @@ EveBank/
 │   │   └── hooks/         # Custom React hooks
 │   ├── public/            # Static assets
 │   └── package.json       # Dependencies and scripts
+├── desktop/              # Desktop application (Electron)
+│   ├── src/              # Electron main and preload scripts
+│   ├── build-scripts/    # Build automation
+│   ├── assets/          # Desktop app icons and resources
+│   └── README.md        # Desktop app documentation
 ├── supabase/              # Backend functions and database
 │   ├── functions/         # Edge Functions
 │   ├── migrations/        # Database migrations
 │   └── tables/           # Database schema
-├── mobile/               # Mobile app source (Phase 2)
+├── mobile/               # Mobile app source
 ├── docs/                 # Additional documentation
 └── screenshots/          # Application screenshots
 ```
