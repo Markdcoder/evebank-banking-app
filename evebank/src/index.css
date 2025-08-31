@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%
+  }
+
+  .dark {
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%
+  }
+}
+
+@layer components {
+  /* Chase Bank-Style Premium Design System */
+  .evebank-header {
+    background: linear-gradient(135deg, #001f3f 0%, #003366 50%, #004488 100%);
+    border-bottom: 3px solid #d4af37;
+  }
+
+  .animate-slide-up {
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .evebank-card {
+    @apply bg-white rounded-2xl p-8 border border-gray-200;
+    box-shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+      0 2px 4px -1px rgba(0, 0, 0, 0.06),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .evebank-card:hover {
+    box-shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+      0 10px 10px -5px rgba(0, 0, 0, 0.04),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+  }
+
+  .evebank-button-primary {
+    background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+    @apply text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 shadow-lg border-2 border-transparent relative overflow-hidden;
+  }
+
+  .evebank-button-primary:hover {
+    background: linear-gradient(135deg, #003366 0%, #004488 100%);
+    box-shadow: 0 12px 24px rgba(0, 31, 63, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .evebank-button-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.3);
+  }
+
+  .evebank-button-secondary {
+    @apply bg-white text-primary-navy font-bold py-4 px-8 rounded-xl transition-all duration-300 border-2 border-primary-navy hover:bg-primary-navy hover:text-white;
+    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.1);
+  }
+
+  .evebank-button-secondary:hover {
+    box-shadow: 0 8px 20px rgba(0, 31, 63, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .evebank-input {
+    @apply w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:outline-none transition-all duration-300 bg-white text-gray-900 text-base;
+    font-weight: 500;
+  }
+
+  .evebank-input:focus {
+    border-color: #001f3f;
+    box-shadow: 0 0 0 4px rgba(0, 31, 63, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .evebank-input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+  }
+
+  .notification-badge {
+    @apply absolute -top-1 -right-1 bg-gold-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center animate-pulse;
+  }
+
+  .shadow-gold-glow {
+    @apply shadow-lg;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+  }
+
+  .shadow-elevation-high {
+    @apply shadow-2xl;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Premium Banking Color System */
+  .text-primary-navy { color: #001f3f; }
+  .text-primary-blue { color: #003366; }
+  .text-primary-light { color: #004488; }
+  .text-primary-50 { color: #f0f9ff; }
+  .text-primary-100 { color: #e0f2fe; }
+  .text-primary-200 { color: #bae6fd; }
+  .text-primary-500 { color: #0ea5e9; }
+  .text-primary-600 { color: #0284c7; }
+  .text-primary-700 { color: #0369a1; }
+  .text-primary-800 { color: #075985; }
+  .text-primary-900 { color: #0c4a6e; }
+
+  .bg-primary-navy { background-color: #001f3f; }
+  .bg-primary-blue { background-color: #003366; }
+  .bg-primary-light { background-color: #004488; }
+  .bg-primary-50 { background-color: #f0f9ff; }
+  .bg-primary-100 { background-color: #e0f2fe; }
+  .bg-primary-500 { background-color: #0ea5e9; }
+  .bg-primary-600 { background-color: #0284c7; }
+  .bg-primary-700 { background-color: #0369a1; }
+  .bg-primary-800 { background-color: #075985; }
+
+  .border-primary-navy { border-color: #001f3f; }
+  .border-primary-blue { border-color: #003366; }
+
+  .text-gold-500 { color: #f59e0b; }
+  .text-gold-600 { color: #d97706; }
+  .bg-gold-50 { background-color: #fffbeb; }
+  .bg-gold-100 { background-color: #fef3c7; }
+  .bg-gold-500 { background-color: #f59e0b; }
+  .bg-gold-600 { background-color: #d97706; }
+  .border-gold-200 { border-color: #fde68a; }
+
+  .text-success-500 { color: #10b981; }
+  .text-success-600 { color: #059669; }
+  .text-success-700 { color: #047857; }
+  .bg-success-50 { background-color: #ecfdf5; }
+  .bg-success-100 { background-color: #d1fae5; }
+  .bg-success-500 { background-color: #10b981; }
+  .bg-success-600 { background-color: #059669; }
+  .border-success-200 { border-color: #a7f3d0; }
+
+  .text-warning-500 { color: #f59e0b; }
+  .text-warning-600 { color: #d97706; }
+  .bg-warning-50 { background-color: #fffbeb; }
+  .bg-warning-100 { background-color: #fef3c7; }
+  .bg-warning-500 { background-color: #f59e0b; }
+  .bg-warning-600 { background-color: #d97706; }
+  .border-warning-200 { border-color: #fde68a; }
+
+  .text-error-600 { color: #dc2626; }
+  .text-error-700 { color: #b91c1c; }
+  .bg-error-50 { background-color: #fef2f2; }
+  .bg-error-600 { color: #dc2626; }
+  .border-error-200 { border-color: #fecaca; }
+}
+
+img {
+  object-position: top;
+}
+
+.fixed {
+  position: fixed;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Premium Banking Animations */
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Loading shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}

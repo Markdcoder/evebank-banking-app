@@ -1,0 +1,21 @@
+CREATE TABLE wire_transfers (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL,
+    from_account_id UUID NOT NULL,
+    transfer_type TEXT NOT NULL,
+    amount DECIMAL(15,2) NOT NULL,
+    currency TEXT DEFAULT 'USD',
+    recipient_name TEXT NOT NULL,
+    recipient_address JSONB NOT NULL,
+    recipient_account_number TEXT NOT NULL,
+    recipient_bank_name TEXT NOT NULL,
+    recipient_bank_address JSONB NOT NULL,
+    recipient_routing_number TEXT,
+    swift_code TEXT,
+    purpose_of_payment TEXT NOT NULL,
+    fees DECIMAL(15,2) DEFAULT 0.00,
+    status TEXT DEFAULT 'pending',
+    confirmation_number TEXT UNIQUE,
+    estimated_arrival DATE,
+    created_at TIMESTAMPTZ DEFAULT now()
+);

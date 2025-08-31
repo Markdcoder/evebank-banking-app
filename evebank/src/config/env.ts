@@ -1,0 +1,3 @@
+// Environment variables
+export const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://medbuzykyqeewkftwrgf.supabase.co';
+export const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1lZGJ1enlreXFlZXdrZnR3cmdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY1NDY0MzcsImV4cCI6MjA3MjEyMjQzN30._y5AisHgvdt7RleJBpUSLP0qF0pAFMyfMrk4mbECELc';
